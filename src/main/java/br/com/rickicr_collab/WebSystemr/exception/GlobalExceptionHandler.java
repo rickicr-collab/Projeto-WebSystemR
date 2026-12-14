@@ -44,6 +44,18 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(erros);
     }
 
+    // Tratamento para exceção de CPF já cadastrado
+    @ExceptionHandler(CpfJaCadastradoException.class)
+    public ResponseEntity<ErroResponseDTO> tratarCpfJaCadastrado(CpfJaCadastradoException ex){
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(criarErroResponse(HttpStatus.CONFLICT, ex.getMessage()));
+    }
+
+    // Tratamento para exceção de cliente não encontrado
+    @ExceptionHandler(ClienteNaoEncontradoException.class)
+    public ResponseEntity<ErroResponseDTO> tratarClienteNaoEncontrado(ClienteNaoEncontradoException ex){
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(criarErroResponse(HttpStatus.NOT_FOUND, ex.getMessage()));
+    }
+
 
     private ErroResponseDTO criarErroResponse(HttpStatus status, String message){
         return new ErroResponseDTO(

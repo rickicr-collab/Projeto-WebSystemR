@@ -16,14 +16,13 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
-import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import lombok.ToString;
 
-@Data
-@AllArgsConstructor
+@Getter
 @NoArgsConstructor
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @ToString(onlyExplicitlyIncluded = true)
@@ -39,22 +38,28 @@ public class Usuario implements UserDetails {
 
     @Column(nullable = false, length = 100)
     @ToString.Include
+    @Setter
     private String nomeCompleto;
 
     @Column(nullable = false, unique = true, length = 30)
+    @Setter
     private String login;
 
     @Column(nullable = false, length = 255)
+    @Setter
     private String senha;
     
     @Column(nullable = false, length = 100, unique = true)
+    @Setter 
     private String email;
 
     @Column(length = 20)
+    @Setter
     private String telefone;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
+    @Setter 
     private Perfil perfil;
 
     @Override
