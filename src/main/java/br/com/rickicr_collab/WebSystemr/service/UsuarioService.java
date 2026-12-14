@@ -53,6 +53,7 @@ public class UsuarioService {
         if (usuarioRepository.existsByEmail(usuario.getEmail())) {
             throw new EmailJaCadastradoException("Email já cadastrado!");
         }
+        usuario.setSenha(passwordEncoder.encode(usuario.getSenha()));
         Usuario usuarioCriado = usuarioRepository.save(usuario);
         return converterParaDTO(usuarioCriado);
     }
@@ -85,7 +86,7 @@ public class UsuarioService {
         usuario.setNomeCompleto(dto.nomeCompleto());
         usuario.setLogin(dto.login());
         usuario.setEmail(dto.email());
-        usuario.setSenha(passwordEncoder.encode(dto.senha()));
+        usuario.setSenha(dto.senha());
         usuario.setTelefone(dto.telefone());
         usuario.setPerfil(dto.perfil());
         return usuario;
